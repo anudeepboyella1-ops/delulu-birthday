@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Happy Birthday ✨</title>
+  <meta name="description" content="A magical birthday surprise" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="glitter-layer" aria-hidden="true"></div>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <div id="parallax-layer" aria-hidden="true"></div>
+
+
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="hero-kicker">A little magic, just for</p>
+      <h1 class="hero-name" id="hero-name" data-text="">DELULU</h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
+      <a class="hero-cta" href="#gift">Open your surprise ↓</a>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+  </header>
+
+  <!-- GIFT BOX -->
+  <section class="section gift-section" id="gift">
+    <div class="section-inner">
+      <h2 class="section-title">A present awaits</h2>
+      <p class="section-sub">Tap the gift to unwrap a wish</p>
+
+      <div class="gift-stage">
+        <button type="button" class="gift-box" id="gift-box" aria-label="Open the birthday gift">
+          <div class="gift-3d">
+            <div class="gift-lid">
+              <div class="lid-top"></div>
+              <div class="lid-bow">
+                <span class="bow-loop left"></span>
+                <span class="bow-loop right"></span>
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+            <div class="gift-body">
+              <div class="ribbon-v"></div>
+              <div class="ribbon-h"></div>
+            </div>
+          </div>
+          <span class="gift-hint">Click me!</span>
+        </button>
+
+        <div class="gift-reveal" id="gift-reveal" hidden>
+          <div class="reveal-card">
+            <h3 id="gift-title"></h3>
+            <p id="gift-body"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BALLOON GAME -->
+  <section class="section game-section" id="balloons">
+    <div class="section-inner">
+      <h2 class="section-title">Pop the balloons</h2>
+      <p class="section-sub">Each one hides a little something sweet</p>
+      <p class="game-progress"><span id="popped-count">0</span> / <span id="balloon-total">0</span> popped</p>
+      <div class="balloon-sky" id="balloon-sky" role="list"></div>
+      <div class="balloon-modal" id="balloon-modal" hidden>
+        <div class="balloon-modal-card">
+          <button type="button" class="modal-close" id="balloon-modal-close" aria-label="Close">×</button>
+          <img id="balloon-modal-img" alt="" hidden />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLAROID GALLERY -->
+  <section class="section gallery-section" id="gallery">
+    <div class="section-inner">
+      <h2 class="section-title">Best moments of u according to me</h2>
+      <p class="section-sub">Scattered memories, soft and golden</p>
+      <div class="polaroid-scatter" id="polaroid-gallery"></div>
+    </div>
+  </section>
+
+  <!-- REASONS FLIP CARDS -->
+  <section class="section reasons-section" id="reasons">
+    <div class="section-inner">
+      <h2 class="section-title">Reasons I like u as a friend</h2>
+      <p class="section-sub">Hover or tap a card to flip it</p>
+      <div class="flip-grid" id="reasons-grid"></div>
+    </div>
+  </section>
+
+  <!-- CAKE -->
+  <section class="section cake-section" id="cake">
+    <div class="section-inner">
+      <h2 class="section-title">Make a wish</h2>
+      <p class="section-sub">Blow hard into your mic — each blow puts out 2 candles</p>
+
+      <div class="cake-mic-bar">
+        <button type="button" class="mic-enable-btn" id="mic-enable-btn">
+          <span class="mic-icon" aria-hidden="true">🎤</span>
+          Enable mic to blow
+        </button>
+        <p class="mic-status" id="mic-status" aria-live="polite"></p>
+        <div class="blow-meter" id="blow-meter" hidden>
+          <div class="blow-meter-fill" id="blow-meter-fill"></div>
+        </div>
+      </div>
+
+      <div class="cake-stage">
+        <button type="button" class="cake" id="cake-btn" aria-label="Blow out the candles">
+          <div class="candles" id="candles">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-frosting"></div>
+          <div class="cake-mid"></div>
+          <div class="cake-base"></div>
+          <div class="cake-plate"></div>
+        </button>
+        <div class="wish-burst" id="wish-burst" hidden>
+          <p id="cake-wish-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="section letter-section" id="letter">
+    <div class="section-inner">
+      <h2 class="section-title">A letter for you</h2>
+      <article class="letter-paper" id="letter-paper">
+        <p class="letter-greeting" id="letter-greeting"></p>
+        <div class="letter-body" id="letter-body"></div>
+        <p class="letter-signoff" id="letter-signoff"></p>
+        <p class="letter-signature" id="letter-signature"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FINALE -->
+  <section class="section finale-section" id="finale">
+    <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+    <div class="finale-content">
+      <p class="finale-kicker" id="closing-line"></p>
+      <h2 class="finale-title">
+        Happy Birthday<br />
+        <span id="finale-name"></span>!
+      </h2>
+      <button type="button" class="finale-btn" id="finale-confetti">Celebrate again ✨</button>
+      <div class="finale-audio-btns">
+        <button type="button" id="birthday-song-btn" class="audio-chip" aria-label="Birthday song by anudeep" title="Birthday song by anudeep">
+          <span class="audio-chip-icon">
+            <span class="icon-music">♪</span>
+            <span class="music-waves" aria-hidden="true"><i></i><i></i><i></i></span>
+          </span>
+          <span class="audio-chip-label">birthday song by anudeep</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Easter egg overlay -->
+  <div class="easter-overlay" id="easter-overlay" hidden>
+    <div class="easter-content">
+      <div class="easter-sparkles" aria-hidden="true"></div>
+      <h2>Secret unlocked 💌</h2>
+      <p id="easter-message">You found the bonus surprise — because you're worth every extra sparkle.</p>
+      <button type="button" id="easter-close">Keep celebrating</button>
+    </div>
+  </div>
+
+  <p class="egg-hint" id="egg-hint"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
